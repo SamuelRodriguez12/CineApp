@@ -12,6 +12,6 @@ interface PeliculaDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertar(pelicula: Pelicula)
 
-    @Query("SELECT * from peliculas ORDER BY nombre ASC")
+    @Query("SELECT * FROM peliculas ORDER BY nombre ASC")
     fun getAllPeliculas(): Flow<List<Pelicula>>
 }

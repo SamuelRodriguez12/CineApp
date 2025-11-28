@@ -9,16 +9,20 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
-class PantallaCarteleraViewModel(peliculasRepository: PeliculasRepository): ViewModel(){
-    val carteleraUiState: StateFlow<CarteleraUiState> = peliculasRepository.getAllPeliculasStream().map { CarteleraUiState(it) }
-        .stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(TIMEOUT_MILLIS),
-            initialValue = CarteleraUiState()
-        )
-    companion object{
-    private const val TIMEOUT_MILLIS = 5_000L
-    }
+class PantallaCarteleraViewModel(
+    peliculasRepository: PeliculasRepository
+) : ViewModel() {
+
+    val carteleraUiState: StateFlow<CarteleraUiState> =
+        peliculasRepository.getAllPeliculasStream()
+            .map { CarteleraUiState(it) }
+            .stateIn(
+                scope = viewModelScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = CarteleraUiState()
+            )
 }
 
-data class CarteleraUiState(val paliculaList: List<Pelicula> = listOf())
+data class CarteleraUiState(
+    val peliculaList: List<Pelicula> = emptyList()
+)
